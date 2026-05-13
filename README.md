@@ -95,8 +95,8 @@ AI Product Manager
 Quant Analyst
 Data Model
 Use synthetic/mock data for demo purposes:
-100 people
-20 jobs
+500 people
+50 jobs
 weighted person-job connections
 Jobs should include:
 Data Scientist
@@ -141,3 +141,48 @@ impressive user experience
 graph interaction
 recommendation explanations
 than backend complexity.
+
+
+
+Add a Social & Community feature to the career matcher app. This is a new section that surfaces after a skill-match score is calculated. Here is the full spec:
+Trigger logic
+When a user's skill overlap with another person's profile reaches 60% or above, AND that person is targeting the same job category, surface them in the Social section. Below 60% — they don't appear.
+Three tabs inside the Social section
+
+Peers — people at a similar seniority level with ≥60% skill overlap targeting the same role. The intent is community-building: shared journey, shared questions, honest conversations about whether the path is right.
+Mentors — people with the same career path but 3+ years more experience, or who already hold the matched job title. Skill overlap still applies (≥60%) so the mentor is genuinely relevant, not just senior. The intent is guidance: they've done it, they can advise.
+Explore — people with ≥60% overlap but targeting adjacent roles. Useful for discovering paths the user hasn't considered.
+
+Each person card should show:
+
+Name, current role, years of experience
+A visual skill overlap indicator (e.g. a small pill row showing matched skills in one colour and missing skills in another)
+Match percentage badge
+A short "why this match" line (e.g. "Both targeting Data Analyst — 4 skills in common")
+A Connect button that opens a short message composer (pre-filled with a contextual opener like "Hi, I noticed we're both working towards [role] — would love to connect")
+For Mentors: a Request mentorship button instead, with a slightly different pre-filled message
+
+Message composer (modal)
+
+Pre-filled contextual opener based on match type (peer vs mentor)
+Editable free-text area
+Send button (can be a stub for the hackathon — just a success toast is fine)
+Keep it lightweight: no full inbox needed, just the compose flow
+
+UI/UX notes
+
+The Social section should feel distinct from the matching panel — warmer, more human. Think community, not spreadsheet.
+Empty state (no matches above 60%): show a friendly message like "Keep building your skills — matches will appear here as your profile grows"
+On mobile, stack the tabs vertically
+Animate cards in on tab switch (subtle fade + slide up)
+
+Data assumptions for the hackathon
+Hardcode a set of 12–15 sample profiles with varied skills, seniority levels, and target roles. The matching logic should run client-side against these. No backend or auth required.
+What NOT to build
+
+No real messaging infrastructure
+No user accounts or persistent data
+No notifications
+
+The goal is to demonstrate the concept end-to-end: match → discover community → reach out. Keep the send action as a stub with a success state.
+
